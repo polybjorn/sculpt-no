@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { glue } from '../src/plugins/rehype-nbsp.mjs';
+import { base as siteBase } from '../src/site.js';
 
 // Invariants of the built output, as opposed to the copy. Each one answers a
 // mutation the build passes: a nav link to a page that was never built, <main>
@@ -37,7 +38,7 @@ test('every fragment link lands on an element that exists', () => {
 });
 
 test('every internal link lands on a page that was built', () => {
-  const base = (process.env.npm_package_config_base ?? '/sculpt-no').replace(/\/$/, '');
+  const base = (process.env.npm_package_config_base ?? siteBase).replace(/\/$/, '');
   for (const page of builtPages()) {
     const html = readFileSync(page, 'utf8');
     for (const [, href] of html.matchAll(/href="(\/[^"#]*)"/g)) {
@@ -57,7 +58,7 @@ test('every internal link lands on a page that was built', () => {
 });
 
 test('every redirect lands on a built page and an element there', () => {
-  const base = (process.env.npm_package_config_base ?? '/sculpt-no').replace(/\/$/, '');
+  const base = (process.env.npm_package_config_base ?? siteBase).replace(/\/$/, '');
   for (const page of builtPages()) {
     const html = readFileSync(page, 'utf8');
     if (!isRedirect(html)) continue;
@@ -83,9 +84,10 @@ test('the skip link lands on the main landmark', () => {
 });
 
 test('the preview flags and the base path agree with the domain', () => {
-  // Going live is two edits in astro.config.mjs - `site` and `base` - and the
-  // noindex meta keys off the first. Half the switch would either publish the
-  // live site as noindex or point the preview at sculpt.no.
+  // Going live is `launched` in src/site.js, which sets `site` and `base`, and
+  // the noindex meta keys off `site`. A half switch, say an env override,
+  // would either publish the live site as noindex or point the preview at
+  // sculpt.no.
   for (const page of builtPages()) {
     const html = readFileSync(page, 'utf8');
     if (isRedirect(html)) continue;

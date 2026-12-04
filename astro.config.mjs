@@ -8,16 +8,7 @@ import { remarkPageLinks, pagesDigest } from './src/plugins/remark-page-links.mj
 import { rehypeSections } from './src/plugins/rehype-sections.mjs';
 import { rehypeNbsp } from './src/plugins/rehype-nbsp.mjs';
 import { redirects } from './src/i18n/pages.js';
-
-// Preview deployment on GitHub Pages. At launch: site back to
-// 'https://sculpt.no' and drop `base`. Preview builds also skip the sitemap
-// and carry a noindex meta (Layout.astro), both keyed on this check, so the
-// preview never competes with the live Squarespace site.
-// LAUNCH_SITE builds the launch state ahead of time, so tools/site-compare can
-// check the sitemap and indexing the preview leaves out.
-const site = process.env.LAUNCH_SITE ?? 'https://polybjorn.github.io';
-const isPreview = !site.includes('sculpt.no');
-const base = process.env.PREVIEW_BASE ?? '/sculpt-no';
+import { site, isPreview, base } from './src/site.js';
 
 // Astro caches rendered markdown by the markdown alone, so a plugin edit needs
 // a changed config to reach the pages; a digest of their source is that change.

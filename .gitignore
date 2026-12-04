@@ -1,7 +1,9 @@
 node_modules/
 dist/
 .astro/
-.claude/
+.claude/*
+# The forge rules for agents, tracked; the rest of .claude/ is per session.
+!.claude/rules/
 .DS_Store
 # Written by the Pages deploy from the calendar feed (scripts/scan-days-fetch.mjs).
 src/data/

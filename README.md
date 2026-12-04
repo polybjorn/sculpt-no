@@ -1,29 +1,39 @@
 # sculpt.no
 
-A new website for Sculpt, Ester Svindland's studio in Flekkefjord, Norway,
-which makes pregnancy sculptures and other personal sculptures of real people,
-3D scanned and finished by hand. The current site is
-[sculpt.no](https://www.sculpt.no). This one runs as a preview at
-[polybjorn.github.io/sculpt-no](https://polybjorn.github.io/sculpt-no/).
+Nettsiden til Sculpt, Ester Svindlands firma i Flekkefjord, som lager
+gravidskulpturer og andre personlige skulpturer av ekte mennesker, 3D-skannet
+og ferdigstilt for hånd. Alt på [sculpt.no](https://sculpt.no) bygges fra
+filene her.
 
-## How it works
+## Slik endrer du siden
 
-Built with [Astro](https://astro.build) as static HTML and plain CSS. Three
-small scripts open the menu on phones, add arrow buttons to the photo strip on
-the front page for a mouse, and open a gallery photo whole. Without them the
-menu is listed in full, the strip still scrolls and the gallery shows its
-cropped photos.
+Teksten på hver side står i en egen fil i `src/content/pages/no/`, og bildene
+ligger i `src/assets/images/`. En endring kan gjøres rett i nettleseren her på
+GitHub, eller du kan be et AI-verktøy gjøre den for deg. Reglene verktøyet
+følger står i [AGENTS.md](AGENTS.md).
 
-The text is Ester's own, carried over from the current site. A test compares
-every built page with the original text, and each change from it is listed with
-the old and new wording for her to approve. Every page keeps its old address or
-redirects to the page that took it over, so existing links and search results
-still land.
+Når en endring kommer inn i `main`, bygges siden på nytt, testene sjekker den,
+og den er på nett etter et par minutter. Det finnes ingen forhåndsvisning
+først. Går noe galt, kommer det en e-post, og sculpt.no blir stående som den
+var.
 
-Fonts and photos are served from the site itself, so a visit loads nothing from
-any other domain.
+Datoene under «Tider og steder» hentes fra kalenderen din hver natt, så de
+trenger ingen endring her.
 
-## License
+Hvordan du logger inn, endrer tekst og bilder, ber om hjelp fra et AI-verktøy
+og angrer en endring står i [veiledningen](docs/vedlikehold.md).
 
-MIT for the code. The page texts and photos belong to Ester Svindland and are
-not covered by it.
+## Hvordan siden er laget
+
+Bygget med [Astro](https://astro.build) som ren HTML og CSS. Tre små skript
+åpner menyen på mobil, legger piler på bildestripen på forsiden for mus, og
+viser et galleribilde i full størrelse. Uten dem vises hele menyen, stripen
+kan fortsatt rulles og galleriet viser bildene.
+
+Skrifter og bilder ligger på siden selv, så et besøk henter ingenting fra andre
+nettsteder.
+
+## Lisens
+
+MIT for koden. Tekstene og bildene tilhører Ester Svindland og er ikke dekket av
+den.

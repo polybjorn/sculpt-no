@@ -55,7 +55,12 @@ export const contact = {
 // From Brønnøysundregistrene, as the footer (ui `business`) shows them.
 export const business = { legalName: 'Sculpt Svindland ENK', locality: 'Flekkefjord' };
 
-export const sourceUrl = 'https://github.com/polybjorn/sculpt-no';
+// The footer's source link follows the repo it is built from, so it moves with
+// the repo. Set it to null to drop the link.
+const { GITHUB_SERVER_URL: server, GITHUB_REPOSITORY: repo } = process.env;
+export const sourceUrl = server === 'https://github.com' && repo
+  ? `${server}/${repo}`
+  : 'https://github.com/polybjorn/sculpt-no';
 
 export const social = [
   { key: 'instagram', url: 'https://www.instagram.com/sculpt_no/' },
