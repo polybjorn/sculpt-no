@@ -20,9 +20,6 @@ var.
 Datoene under «Tider og steder» hentes fra kalenderen din hver natt, så de
 trenger ingen endring her.
 
-Hvordan du logger inn, endrer tekst og bilder, ber om hjelp fra et AI-verktøy
-og angrer en endring står i [veiledningen](docs/vedlikehold.md).
-
 ## Hvordan siden er laget
 
 Bygget med [Astro](https://astro.build) som ren HTML og CSS. Tre små skript

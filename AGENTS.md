@@ -4,6 +4,16 @@ Nettsiden til Sculpt, Ester Svindlands firma (Sculpt Svindland ENK) i
 Flekkefjord. Ester eier repoet og ber om endringer på norsk. Det som står her
 gjelder for alle AI-verktøy som jobber i repoet.
 
+## Å jobbe med Ester
+
+- Ester er ikke utvikler. Svar på norsk, med vanlige ord, og si hvilken side
+  du endret, ikke hvilken fil.
+- Spør hun om råd, svar uten å endre noe. Endre bare når hun ber om det.
+- Ber hun deg angre en endring, finn den i historikken og lag en ny endring
+  som setter det tilbake.
+- Limer hun inn en e-post om en feilet publisering, finn feilen med
+  `npm test` og rett den.
+
 ## Teksten er Esters
 
 - Endre bare det Ester ber om, og ordrett slik hun skriver det. Resten av
@@ -48,7 +58,13 @@ Bildene ligger i `src/assets/images/` og settes inn i sidefila som
 `![Beskrivelse av bildet](../../../assets/images/navn.webp)`. Beskrivelsen
 leses opp for blinde og skal si hva bildet viser. Et nytt bilde er WebP eller
 JPG på høyst 2000 piksler på den lengste siden. Bytter Ester et bilde, legg
-det nye inn under et nytt navn, pek lenken dit og slett det gamle.
+det nye inn under et nytt navn, pek lenken dit og slett det gamle hvis ingen
+annen side bruker det.
+
+Ester laster opp nye bilder på GitHub slik de kom fra kameraet, og de havner
+da øverst i repoet. Gjør et slikt bilde om til WebP med `sharp`, som følger
+med Astro, legg det i `src/assets/images/` med et beskrivende navn, og slett
+originalen.
 
 ## Skannedagene
 
@@ -62,22 +78,8 @@ melding.
 
 ## En endring er ferdig når `npm test` går gjennom
 
-Kjør `npm ci` én gang, så `npm test`, som bygger siden og sjekker den. Siden
-publiseres ikke hvis testene feiler.
-
-`test/copy.test.mjs` sammenligner teksten på hver side med teksten fra den
-gamle siden, slik at ingen tekst endres ved et uhell. Når Ester har bedt om en
-tekstendring, feiler den på linjen som er endret, og da oppdaterer du testen
-med den samme endringen:
-
-- Står den gamle setningen ordrett i fila allerede, bytt den ut med den nye
-  der, alle steder den står.
-- Ellers legger du til `['gammel setning', 'ny setning']` under sidens navn i
-  `CHANGED`, der navnet er adressen uten skråstrek (`'tid-og-sted'`, `index`
-  for forsiden).
-
-Testen feiler også på tekst som er endret uten at Ester ba om det. Da er det
-endringen som skal tilbake, ikke testen.
+Kjør `npm ci` én gang, så `npm test`, som bygger siden og sjekker den, før
+du sier at endringen er ferdig. Siden publiseres ikke hvis testene feiler.
 
 ## Domenet og søkemotorene
 

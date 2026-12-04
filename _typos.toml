@@ -9,6 +9,9 @@ extend-exclude = [
   "test/fixtures/**",
   "src/i18n/ui/*.json",
   "docs/text-changes.yaml",
+  # Written in Norwegian for Ester and her AI tool
+  "README.md",
+  "AGENTS.md",
 ]
 
 # Norwegian words quoted in the English docs and the copy test.
