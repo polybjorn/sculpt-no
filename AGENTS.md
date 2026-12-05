@@ -10,7 +10,7 @@ gjelder for alle AI-verktøy som jobber i repoet.
   du endret, ikke hvilken fil.
 - Spør hun om råd, svar uten å endre noe. Endre bare når hun ber om det.
 - Ber hun deg angre en endring, finn den i historikken og lag en ny endring
-  som setter det tilbake.
+  som setter det tilbake. Den venter på «publiser» som alle andre endringer.
 - Limer hun inn en e-post om en feilet publisering, finn feilen med
   `npm test` og rett den.
 
@@ -61,10 +61,18 @@ JPG på høyst 2000 piksler på den lengste siden. Bytter Ester et bilde, legg
 det nye inn under et nytt navn, pek lenken dit og slett det gamle hvis ingen
 annen side bruker det.
 
-Ester laster opp nye bilder på GitHub slik de kom fra kameraet, og de havner
-da øverst i repoet. Gjør et slikt bilde om til WebP med `sharp`, som følger
-med Astro, legg det i `src/assets/images/` med et beskrivende navn, og slett
-originalen.
+Nye bilder kommer slik de kom fra kameraet:
+
+- I Claude-appen på datamaskinen drar Ester bildet inn i samtalen eller sier
+  hvor det ligger på maskinen hennes. Kopier det fra den plassen.
+- I Claude på nettet laster hun det opp på GitHub først, og det havner da
+  øverst i repoet. Hent `main` (`git fetch origin main`) og se der før du
+  sier at bildet mangler.
+- Er bildet en HEIC-fil som ikke lar seg lese, be henne sende det som JPEG.
+
+Gjør bildet om til WebP med `sharp`, som følger med Astro, legg det i
+`src/assets/images/` med et beskrivende navn, og slett originalen og et
+byttet bilde som ingen annen side bruker.
 
 ## Skannedagene
 
@@ -91,9 +99,18 @@ Google enten ikke viser siden, eller viser en kopi.
 
 ## Publisering
 
+Ester publiserer ved å si «publiser». Gjør endringen, kjør `npm test`, vis
+henne hva som er endret, og vent. Først når hun sier «publiser», eller ber
+om å publisere med andre ord, committer du og pusher rett til `main`. Aldri
+før, og aldri en egen gren eller en pull request som hun må flette inn selv.
+
+I Claude på nettet står økten på en egen gren. Hent da `main` inn i den
+først (`git fetch origin main` og `git rebase origin/main`), kjør `npm test`
+igjen, og push resultatet til `main` (`git push origin HEAD:main`).
+
 En endring på `main` publiseres av `.github/workflows/deploy.yml` etter at
 testene har gått gjennom. Det finnes ingen forhåndsvisning først, så det som
-flettes inn i `main` er på nett etter et par minutter. Ikke endre
+pushes til `main` er på nett etter et par minutter. Ikke endre
 `deploy.yml`.
 
 ## Kode og utseende
