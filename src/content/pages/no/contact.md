@@ -4,7 +4,7 @@ description: "Kontakt Sculpt for å bestille din personlige 3D-skulptur. Vi tilb
 scanDays: true
 ---
 
-<div class="split">
+<div class="split split-portrait">
 
 <div class="split-text">
 
