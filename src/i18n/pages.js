@@ -48,7 +48,7 @@ export const titleSuffix = ` | ${siteName}`;
 
 // As the contact page writes them (src/content/pages/no/contact.md).
 export const contact = {
-  email: 'sculptnorge@outlook.com',
+  email: 'ester@sculpt.no',
   phone: { label: '480\u00a005\u00a0508', href: 'tel:+4748005508' },
 };
 
