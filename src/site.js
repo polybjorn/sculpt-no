@@ -3,7 +3,7 @@
 // builds the GitHub Pages preview under /sculpt-no/, kept out of search
 // engines (Layout.astro) so it never competes with the live site. A build
 // with the two halves disagreeing fails test/build.test.mjs.
-export const launched = false;
+export const launched = true;
 
 // LAUNCH_SITE builds the launch state ahead of time, so a measurement can
 // check the sitemap and indexing the preview leaves out. PREVIEW_BASE puts a
